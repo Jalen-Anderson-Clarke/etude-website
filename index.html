@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piano etude catalogue</title>
-<meta name="claude:search" content="A searchable catalogue of piano etudes for choosing what to learn next. A dark stage-lit hero over a piano keyboard holds a large search bar; below, technique pills, level and period filters, and white cards with each composer's monogram, era, score link, level and techniques for several hundred Romantic and early-modern works. Open any etude for details, similar pieces and next steps up. Also a repertoire finder or study guide.">
+<meta name="claude:search" content="A searchable catalogue of piano etudes for choosing what to learn next. A dark stage-lit hero over a piano keyboard holds a large search bar; below, technique pills, level and period filters, and white cards led by each work's title, with the composer's monogram, era, score link and level; sets open to list their individual etudes. Covers several hundred Romantic and early-modern works. Open any etude for details, similar pieces and next steps up. Also a repertoire finder or study guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -121,7 +121,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
             <option value="era">Era</option>
             <option value="min">Shortest first</option>
           </select></label>
-        <label class="tog"><input type="checkbox" id="sav"> Saved (<b id="savn">0</b>)</label>
+        <label class="tog"><input type="checkbox" id="sav"> <span>Saved (<b id="savn">0</b>)</span></label>
         <button id="reset" type="button">Clear filters</button>
       </div>
       <p class="note">Levels, techniques and descriptions are still being added, so most works are not yet rated.</p>
@@ -131,12 +131,25 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
     #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;align-content:start}
     .card{position:relative;background:var(--card);border-radius:4px;padding:26px 24px 18px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .15s}
     .card:hover{box-shadow:0 6px 24px rgba(22,19,15,.08)}
-    .big{font-family:var(--serif);font-size:32px;line-height:1;color:var(--felt);padding-right:40px}
+    .lab{font-size:14px;font-weight:500;color:var(--felt);margin-top:-6px}
     .card .open{all:unset;cursor:pointer;display:block}
     .card .open::after{content:"";position:absolute;inset:0}
     .card .open:focus-visible::after{outline:2px solid var(--felt);outline-offset:2px}
-    .card h3{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:500;line-height:1.25}
-    .card h3 em{font-style:normal;color:var(--mute);font-weight:400}
+    .card h3{font-size:clamp(24px,2.3vw,30px);font-weight:500;line-height:1.1;padding-right:40px}
+    .nick{display:block;font:italic 400 19px var(--serif);color:var(--mute);margin-top:6px}
+    .kids{position:relative;z-index:1;border-top:1px solid var(--line)}
+    .kids summary{cursor:pointer;font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+    .kids summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:400;color:var(--mute)}
+    .kids[open] summary::after{content:"–"}
+    .kids .kl{max-height:300px;overflow:auto}
+    .kl{list-style:none;margin:0;padding:0}
+    .kl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;width:100%;padding:9px 6px;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+    .kl button:hover{background:var(--bg)}
+    .kl button:focus-visible{outline:2px solid var(--felt);outline-offset:-2px}
+    .kl .kn{color:var(--mute);font-variant-numeric:tabular-nums}
+    .kl i,.kl small{color:var(--mute)}
+    .kl small{font-size:13px;white-space:nowrap}
+    .kl .hit{background:#f6e9eb}.kl .hit .kn{color:var(--felt);font-weight:600}
     .who{display:flex;gap:10px;align-items:center}
     .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--eb);color:var(--ivory);display:grid;place-items:center;font:500 14px var(--serif);overflow:hidden}
     .av img{width:100%;height:100%;object-fit:cover}
@@ -151,7 +164,6 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
     .heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
     .heart[aria-pressed=true]{color:#d9363e}.heart[aria-pressed=true] svg{fill:currentColor}
     .guide{background:transparent;border:1px solid #cfcac3;justify-content:flex-end;min-height:220px}
-    .guide .big{color:var(--ink)}
     .moreb{grid-column:1/-1;min-height:52px;border:1px solid #cfcac3;background:transparent;border-radius:999px;cursor:pointer;font-weight:600}
     .moreb:hover{border-color:var(--ink)}.moreb small{font-weight:400;color:var(--mute);margin-left:8px}
     .empty{grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--mute);border:1px dashed #cfcac3;border-radius:4px}
@@ -239,6 +251,9 @@ dialog::backdrop{background:rgba(13,11,10,.6)}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);text-decoration:none;font-weight:500}
 .links a:hover{background:#e9e5e0}
 .sn{margin-top:8px!important;font-size:14px;color:var(--mute)}
+.cnav{display:flex;flex-wrap:wrap;gap:8px}
+.cnav button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #cfcac3;background:transparent;cursor:pointer}
+.cnav button:hover{border-color:var(--ink)}
 .da{display:flex;gap:10px;flex-wrap:wrap}
 .da button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
 .da button.sec{background:transparent;color:var(--ink)}
@@ -283,28 +298,42 @@ const parseCSV=t=>{const R=[];let r=[],f="",i=0,q=false;t=t.replace(/^\uFEFF/,""
   else if(c==="\"")q=true;else if(c===",")r.push(f),f="";else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";if(r.some(x=>x!==""))R.push(r);r=[]}else f+=c}
  r.push(f);if(r.some(x=>x!==""))R.push(r);const h=R.shift().map(x=>x.trim());return R.map(v=>Object.fromEntries(h.map((k,j)=>[k,(v[j]??"").trim()])))};
 const list=s=>s?s.split(";").map(x=>x.trim()).filter(Boolean):[];
-const toE=o=>({id:o.id,c:o.composer,cs:o.composer_sort||o.composer,w:o.work,n:o.nickname,k:o.key,y:+o.year||null,p:o.period,py:o.era_years,l:+o.level>=1?Math.min(10,Math.round(+o.level)):null,t:list(o.techniques),ch:list(o.character),m:+o.minutes||null,d:o.description,cat:+o.catalogued||0,rem:+o.remaining||0,sc:list(o.score),sn:o.score_note,cn:o.composer_note});
+// Rows with a parent are individual etudes inside a set; they inherit composer, era and score from it.
+const toE=o=>({id:o.id,par:o.parent,no:o.no,ti:o.title,te:o.tempo,c:o.composer,cs:o.composer_sort||o.composer,w:o.work,n:o.nickname,k:o.key,y:+o.year||null,p:o.period,py:o.era_years,l:+o.level>=1?Math.min(10,Math.round(+o.level)):null,t:list(o.techniques),ch:list(o.character),m:+o.minutes||null,d:o.description,cat:+o.catalogued||0,rem:+o.remaining||0,sc:list(o.score),sn:o.score_note,cn:o.composer_note,kids:[]});
 document.querySelector("#list").innerHTML="<div class=\"empty\">Loading etudes…</div>";
-fetch("etudes.csv").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>start(parseCSV(t).map(toE).filter(e=>e.id&&e.c)))
+fetch("etudes.csv").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>start(parseCSV(t).map(toE).filter(e=>e.id)))
  .catch(()=>{document.querySelector("#list").innerHTML="<div class=\"empty\">Couldn’t load etudes.csv. Keep it in the same folder as this page and open the site through a web server (such as GitHub Pages), not straight from disk.</div>"});
-function start(E){
+function start(ALL){
+const byId=Object.fromEntries(ALL.map(e=>[e.id,e]));
+for(const e of ALL){const P=e.par&&byId[e.par];if(!P)continue;e.P=P;P.kids.push(e);
+ for(const k of ['c','cs','p','py','sn','cn'])if(!e[k])e[k]=P[k];if(!e.sc.length)e.sc=P.sc}
+const nk=s=>/^\d+$/.test(s)?[0,+s]:[1,s];
+for(const e of ALL)e.kids.sort((a,b)=>{const x=nk(a.no),y=nk(b.no);return x[0]-y[0]||(x[1]>y[1]?1:x[1]<y[1]?-1:0)});
+const E=ALL.filter(e=>!e.P&&e.c);
+const RATED=ALL.filter(e=>e.l&&!e.kids.length);
 PER.splice(0,PER.length,...new Set(E.map(e=>e.p).filter(Boolean)));
 const ERA=Object.fromEntries(E.map(e=>[e.p,e.py]));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId=Object.fromEntries(E.map(e=>[e.id,e]));
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const blank=()=>({q:'',lv:[],tech:[],per:[],chr:[],sort:'lvl',sav:false});
 const S=Object.assign(blank(),ld('etude-filters')||{});
 if(S.tech.length>1)S.tech=S.tech.slice(0,1);
-if(S.sort==='year')S.sort='era';
+if(!['lvl','lvd','comp','era','min'].includes(S.sort))S.sort='era';
 S.per=S.per.filter(p=>PER.includes(p));S.chr=S.chr.filter(c=>CHR.includes(c));
 let saved=new Set(ld('etude-saved')||[]);
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';
 const sur=c=>c.split(' ').pop();
 const ini=c=>{const p=c.split(' ');return (p[0][0]+p[p.length-1][0]).toUpperCase()};
 const av=c=>`<span class="av" aria-hidden="true">${PORTRAIT[c]?`<img src="${esc(PORTRAIT[c])}" alt="">`:esc(ini(c))}</span>`;
+const plural=(n,w)=>`${n.toLocaleString()} ${w}${n===1?'':'s'}`;
+const nEt=e=>e.P?1:(e.cat+e.rem)||e.kids.length;
+// what to call an entry: a set or single work by its title; an etude in a set by its own title, else tempo, else number
+const head=e=>e.P?(e.ti||e.te||`No. ${e.no}`):e.w;
+const full=e=>e.P?`${e.P.w}, No. ${e.no}${e.ti||e.te?`: ${e.ti||e.te}`:''}`:e.w+(e.n?` · ${e.n}`:'');
+const rng=e=>{const ls=[e.l,...e.kids.map(k=>k.l)].filter(Boolean);return ls.length?[Math.min(...ls),Math.max(...ls)]:null};
+const lvTxt=r=>!r?'Level not yet rated':r[0]===r[1]?`Level ${r[0]} · ${LV[r[0]-1][0]}`:`Levels ${r[0]}–${r[1]}`;
 
 // keyboard drawing in hero
 {const kb=$('#kb'),W=26,n=60;let s='';for(let i=0;i<n;i++)s+=`<rect x="${i*W}" y="-4" width="${W-1.5}" height="90" rx="3" fill="#f4efe7"/>`;
@@ -325,29 +354,34 @@ $('#lvpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[,a
  S.lv=r.every(x=>S.lv.includes(x))&&S.lv.length===r.length?[]:r;update()};
 chips($('#per'),PER,'per');chips($('#chr'),CHR,'chr');
 
-const fold=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const match=e=>{
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+// does this one entry (a set, a single work or one etude in a set) pass the filters?
+const own=e=>{
  if(S.sav&&!saved.has(e.id))return false;
  if(S.lv.length&&!S.lv.includes(e.l))return false;
  if(S.tech.length&&!S.tech.every(t=>e.t.includes(t)))return false;
  if(S.per.length&&!S.per.includes(e.p))return false;
  if(S.chr.length&&!S.chr.some(c=>e.ch.includes(c)))return false;
- if(S.q){const h=fold([e.c,e.cs,e.w,e.n,e.k,e.p,e.sn,...e.t,...e.ch].join(' '));if(!fold(S.q).split(/\s+/).every(w=>h.includes(w)))return false}
+ if(S.q){const h=fold([e.c,e.cs,e.P?e.P.w:e.w,e.ti,e.te,e.n,e.k,e.p,e.sn,...e.t,...e.ch].join(' '));if(!fold(S.q).split(/\s+/).every(w=>h.includes(w)))return false}
  return true};
 const byComp=(a,b)=>a.cs.localeCompare(b.cs)||a.w.localeCompare(b.w,undefined,{numeric:true});
-const SORT={lvl:(a,b)=>(a.l||11)-(b.l||11)||byComp(a,b),lvd:(a,b)=>(b.l||0)-(a.l||0)||byComp(a,b),comp:byComp,
+const SORT={lvl:(a,b)=>((rng(a)||[11])[0])-((rng(b)||[11])[0])||byComp(a,b),lvd:(a,b)=>((rng(b)||[0,0])[1])-((rng(a)||[0,0])[1])||byComp(a,b),comp:byComp,
  era:(a,b)=>PER.indexOf(a.p)-PER.indexOf(b.p)||byComp(a,b),min:(a,b)=>(a.m||999)-(b.m||999)||byComp(a,b)};
-const nEt=e=>e.cat+e.rem;
-const plural=(n,w)=>`${n.toLocaleString()} ${w}${n===1?'':'s'}`;
 const meter=l=>`<span class="meter" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span>`;
-const card=e=>`<article class="card">
- <button class="heart" type="button" data-s="${esc(e.id)}" aria-pressed="${saved.has(e.id)}" aria-label="Save ${esc(e.c)} ${esc(e.w)}">${HEART}</button>
- <div class="big">${esc(S.tech[0]&&e.t.includes(S.tech[0])?S.tech[0]:e.t[0]||e.p)}</div>
- <button class="open" type="button" data-o="${esc(e.id)}"><h3>${e.n?`${esc(e.n)} <em>${esc(e.w)}</em>`:esc(e.w)}</h3></button>
- <div class="who">${av(e.c)}<div><b>${esc(e.c)}</b><small>${[nEt(e)?plural(nEt(e),'etude'):'',e.k,e.y].filter(Boolean).map(esc).join(' · ')}</small></div></div>
+const kidRow=(k,hit)=>`<li><button type="button" data-o="${esc(k.id)}"${hit?' class="hit"':''}><span class="kn">${esc(k.no)}</span><span>${k.ti||k.te?esc(k.ti||k.te):'<i>Title to come</i>'}${k.ti&&k.te?` <i>${esc(k.te)}</i>`:''}</span><small>${k.l?`Level ${k.l}`:''}</small></button></li>`;
+const card=(e,kh)=>{
+ const n=nEt(e),set=e.kids.length>0,part=set&&kh.length<e.kids.length,r=rng(e);
+ const T=S.tech[0]&&(e.t.includes(S.tech[0])||e.kids.some(k=>k.t.includes(S.tech[0])))?S.tech[0]:e.t[0];
+ const kd=[e.k,e.y].filter(Boolean);
+ return `<article class="card">
+ <button class="heart" type="button" data-s="${esc(e.id)}" aria-pressed="${saved.has(e.id)}" aria-label="Save ${esc(e.c)}, ${esc(e.w)}">${HEART}</button>
+ <button class="open" type="button" data-o="${esc(e.id)}"><h3>${esc(e.w)}</h3>${e.n?`<span class="nick">${esc(e.n)}</span>`:''}</button>
+ <div class="lab">${[n>1?plural(n,'etude'):'Single etude',e.p,T].filter(Boolean).map(esc).join(' · ')}</div>
+ <div class="who">${av(e.c)}<div><b>${esc(e.c)}</b>${kd.length?`<small>${kd.map(esc).join(' · ')}</small>`:''}</div></div>
  ${e.d?`<p>${esc(e.d)}</p>`:''}
- <div class="foot">${e.l?`<span>Level ${e.l} · ${esc(LV[e.l-1][0])}</span>${meter(e.l)}`:`<span>Level not yet rated</span><span>${e.sc.length?'Score linked':'No score link'}</span>`}</div></article>`;
-const guide=`<a class="card guide" href="#levels" style="text-decoration:none"><div class="big">Not sure of your level?</div><p>See what each of the ten levels asks of your hands.</p></a>`;
+ ${set?`<details class="kids"${part?' open':''}><summary>${part?`${kh.length} of ${n} etudes match`:`Show all ${n} etudes`}</summary><ol class="kl">${e.kids.map(k=>kidRow(k,part&&kh.includes(k))).join('')}</ol></details>`:''}
+ <div class="foot"><span>${lvTxt(r)}</span>${r&&r[0]===r[1]&&!set?meter(r[0]):`<span>${e.sc.length?'Score linked':'No score link'}</span>`}</div></article>`};
+const guide=`<a class="card guide" href="#levels" style="text-decoration:none"><h3>Not sure of your level?</h3><p>See what each of the ten levels asks of your hands.</p></a>`;
 
 let lim=48;
 function update(keep){
@@ -358,10 +392,11 @@ function update(keep){
  document.querySelectorAll('#lvpre button').forEach(b=>{const[,a,z]=PRE[b.dataset.i];b.setAttribute('aria-pressed',S.lv.length===z-a+1&&S.lv.every(x=>x>=a&&x<=z))});
  [['#per','per'],['#chr','chr']].forEach(([s,k])=>document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',S[k].includes(b.dataset.v))));
  $('#q').value!==S.q&&($('#q').value=S.q);$('#sav').checked=S.sav;$('#sort').value=S.sort;$('#savn').textContent=saved.size;
- const r=E.filter(match).sort(SORT[S.sort]||SORT.lvl);
- const et=r.reduce((n,e)=>n+nEt(e),0);
+ const r=[];for(const e of E){const kh=e.kids.filter(own);if(own(e)||kh.length)r.push([e,own(e)?e.kids:kh])}
+ r.sort((a,b)=>(SORT[S.sort]||SORT.era)(a[0],b[0]));
+ const et=r.reduce((n,[e,kh])=>n+(kh.length&&kh.length<e.kids.length?kh.length:nEt(e)),0);
  $('#cnt').textContent=(r.length===E.length?`All ${plural(E.length,'work')}`:`${plural(r.length,'work')} of ${E.length.toLocaleString()}`)+`, ${plural(et,'etude')}`;
- $('#list').innerHTML=r.length?r.slice(0,lim).map(card).join('')+(r.length>lim?`<button type="button" class="moreb" id="mb">Show ${Math.min(48,r.length-lim)} more <small>${(r.length-lim).toLocaleString()} not shown</small></button>`:guide):`<div class="empty">No etudes match all of these filters.<br><button type="button" id="clr">Clear filters</button></div>`;
+ $('#list').innerHTML=r.length?r.slice(0,lim).map(([e,kh])=>card(e,kh)).join('')+(r.length>lim?`<button type="button" class="moreb" id="mb">Show ${Math.min(48,r.length-lim)} more <small>${(r.length-lim).toLocaleString()} not shown</small></button>`:guide):`<div class="empty">No etudes match all of these filters.<br><button type="button" id="clr">Clear filters</button></div>`;
 }
 $('#q').oninput=e=>{S.q=e.target.value.trim();update()};
 $('#sf').onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();update();$('#main').scrollIntoView({behavior:'smooth'})};
@@ -376,37 +411,41 @@ $('#list').onclick=e=>{
  const s=e.target.closest('[data-s]');if(s){toggleSave(s.dataset.s);update(true);return}
  const o=e.target.closest('[data-o]');if(o)openE(o.dataset.o)};
 
-// detail dialog
+// detail dialog: a set, a single work, or one etude inside a set
 const dlg=$('#dlg');
-const shared=(a,b)=>a.l&&b.l?a.t.filter(t=>b.t.includes(t)).length:0;
-const relRow=e=>`<button type="button" data-o="${esc(e.id)}"><span>${esc(sur(e.c))} · ${esc(e.w)}${e.n?` · <i>${esc(e.n)}</i>`:''}</span><small>${e.l?`Level ${e.l}`:plural(nEt(e),'etude')}</small></button>`;
+const shared=(a,b)=>a.t.filter(t=>b.t.includes(t)).length;
+const relRow=e=>`<button type="button" data-o="${esc(e.id)}"><span>${esc(sur(e.c))} · ${esc(full(e))}</span><small>${e.l?`Level ${e.l}`:e.kids.length?plural(nEt(e),'etude'):''}</small></button>`;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(x){return 'link'}};
 function openE(id){
- const e=byId[id];if(!e)return;
- const sim=E.filter(x=>x.id!==e.id&&Math.abs(x.l-e.l)<=1&&shared(x,e)).sort((a,b)=>shared(b,e)*2-Math.abs(b.l-e.l)-(shared(a,e)*2-Math.abs(a.l-e.l))).slice(0,3);
- const up=E.filter(x=>x.l>e.l&&x.l<=e.l+2&&shared(x,e)).sort((a,b)=>a.l-b.l||shared(b,e)-shared(a,e)).slice(0,3);
- const F=[['Level',e.l?`${e.l} · ${LV[e.l-1][0]}`:'Not yet rated'],['Etudes',nEt(e)&&[e.cat&&`${e.cat} catalogued`,e.rem&&`${e.rem} remaining`].filter(Boolean).join(', ')],['Era',e.p&&(e.p+(ERA[e.p]?` (${ERA[e.p]})`:''))],['Key',e.k],['Year',e.y],['Length',e.m&&`about ${e.m} min`],['Character',e.ch.join(', ')],['Composer note',e.cn]].filter(f=>f[1]);
- const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(x){return 'link'}};
- const more=E.filter(x=>x.cs===e.cs&&x.id!==e.id).slice(0,6);
- $('#dc').innerHTML=`<div class="dh">${av(e.c)}<div><small>${esc(e.c)}</small><h2 id="dt">${esc(e.w)}</h2>${e.n?`<em>${esc(e.n)}</em>`:''}</div><button id="dx" type="button" aria-label="Close">×</button></div>
+ const e=byId[id];if(!e)return;const P=e.P,set=e.kids.length>0;
+ const sim=e.l?RATED.filter(x=>x!==e&&Math.abs(x.l-e.l)<=1&&shared(x,e)).sort((a,b)=>shared(b,e)*2-Math.abs(b.l-e.l)-(shared(a,e)*2-Math.abs(a.l-e.l))).slice(0,3):[];
+ const up=e.l?RATED.filter(x=>x.l>e.l&&x.l<=e.l+2&&shared(x,e)).sort((a,b)=>a.l-b.l||shared(b,e)-shared(a,e)).slice(0,3):[];
+ const more=P?[]:E.filter(x=>x.cs===e.cs&&x!==e).slice(0,6);
+ const r=rng(e);
+ const F=[['Level',lvTxt(r)],['Tempo',e.ti&&e.te],['Etudes',!P&&nEt(e)&&[e.cat&&`${e.cat} catalogued`,e.rem&&`${e.rem} remaining`].filter(Boolean).join(', ')],['Era',e.p&&(e.p+(ERA[e.p]?` (${ERA[e.p]})`:''))],['Key',e.k],['Year',e.y],['Length',e.m&&`about ${e.m} min`],['Character',e.ch.join(', ')],['Composer note',e.cn]].filter(f=>f[1]);
+ const i=P?P.kids.indexOf(e):-1,pv=P&&P.kids[i-1],nx=P&&P.kids[i+1];
+ $('#dc').innerHTML=`<div class="dh">${av(e.c)}<div><small>${esc(e.c)}${P?` · ${esc(P.w)}`:''}</small><h2 id="dt">${esc(head(e))}</h2>${P?(e.ti||e.te?`<em>No. ${esc(e.no)}</em>`:''):e.n?`<em>${esc(e.n)}</em>`:''}</div><button id="dx" type="button" aria-label="Close">×</button></div>
  <div class="db">${e.d?`<p>${esc(e.d)}</p>`:''}
+ ${P?`<div class="cnav">${pv?`<button type="button" data-o="${esc(pv.id)}">← No. ${esc(pv.no)}</button>`:''}<button type="button" data-o="${esc(P.id)}">All ${plural(nEt(P),'etude')} in the set</button>${nx?`<button type="button" data-o="${esc(nx.id)}">No. ${esc(nx.no)} →</button>`:''}</div>`:''}
  <dl class="facts">${F.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
- ${e.sc.length||e.sn?`<div><h3>Score</h3><div class="links">${e.sc.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${e.sc.length>1?`Part ${i+1} · `:''}${esc(host(u))}</a>`).join('')}</div>${e.sn?`<p class="sn">${esc(e.sn)}</p>`:''}</div>`:''}
+ ${set?`<div><h3>The ${plural(e.kids.length,'etude')}</h3><ol class="kl">${e.kids.map(k=>kidRow(k)).join('')}</ol></div>`:''}
+ ${e.sc.length||e.sn?`<div><h3>Score</h3><div class="links">${e.sc.map((u,j)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${e.sc.length>1?`Part ${j+1} · `:''}${esc(host(u))}</a>`).join('')}</div>${e.sn?`<p class="sn">${esc(e.sn)}</p>`:''}</div>`:''}
  ${e.t.length?`<div><h3>Techniques it trains</h3><div class="tags">${e.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`:''}
  ${sim.length?`<div><h3>Similar at this level</h3><div class="rel">${sim.map(relRow).join('')}</div></div>`:''}
  ${up.length?`<div><h3>Next steps up</h3><div class="rel">${up.map(relRow).join('')}</div></div>`:''}
  ${more.length?`<div><h3>More by ${esc(sur(e.c))}</h3><div class="rel">${more.map(relRow).join('')}</div></div>`:''}
- <div class="da"><button type="button" id="dsave">${saved.has(e.id)?'Remove from saved':'Save this etude'}</button><button type="button" class="sec" id="dclose">Close</button></div></div>`;
+ <div class="da"><button type="button" id="dsave">${saved.has(e.id)?'Remove from saved':'Save'}</button><button type="button" class="sec" id="dclose">Close</button></div></div>`;
  $('#dsave').onclick=()=>{toggleSave(e.id);update(true);openE(e.id)};
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 dlg.onclick=e=>{if(e.target===dlg||e.target.closest('#dx,#dclose'))return dlg.close();const o=e.target.closest('[data-o]');if(o)openE(o.dataset.o)};
 
-// levels ladder
-$('#ladder').innerHTML=LV.map((x,i)=>`<div class="rung"><b>${i+1}</b><strong>${esc(x[0])}</strong><p>${esc(x[1])}</p><span>${E.filter(e=>e.l===i+1).length}</span></div>`).join('');
+// levels ladder: counts single works and individual etudes
+$('#ladder').innerHTML=LV.map((x,i)=>`<div class="rung"><b>${i+1}</b><strong>${esc(x[0])}</strong><p>${esc(x[1])}</p><span>${RATED.filter(e=>e.l===i+1).length}</span></div>`).join('');
 
 // techniques glossary
-$('#tgrid').innerHTML=Object.entries(TQ).map(([t,d])=>{const n=E.filter(e=>e.t.includes(t)).length;
- return `<div class="tq"><h3>${esc(t)}</h3><p>${esc(d)}</p>${n?`<button type="button" data-t="${esc(t)}">See ${plural(n,'work')}</button>`:'<span class="none">None tagged yet</span>'}</div>`}).join('');
+$('#tgrid').innerHTML=Object.entries(TQ).map(([t,d])=>{const n=ALL.filter(e=>e.t.includes(t)).length;
+ return `<div class="tq"><h3>${esc(t)}</h3><p>${esc(d)}</p>${n?`<button type="button" data-t="${esc(t)}">See ${plural(n,'etude')}</button>`:'<span class="none">None tagged yet</span>'}</div>`}).join('');
 $('#tgrid').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;Object.assign(S,blank(),{sort:S.sort,tech:[b.dataset.t]});update();
  $('#tech [data-v="'+CSS.escape(b.dataset.t)+'"]')?.scrollIntoView({inline:'center',block:'nearest'});$('#main').scrollIntoView()};
 
