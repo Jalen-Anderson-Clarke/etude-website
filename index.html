@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano etude catalogue</title>
+<meta name="claude:search" content="A searchable catalogue of piano etudes for choosing what to learn next. A dark stage-lit hero over a piano keyboard holds a large search bar; below, technique pills, level and period filters, and white cards with each composer's monogram, level and techniques. Open any etude for details, similar pieces and next steps up. Also a repertoire finder or study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f1ee;--card:#fff;--ink:#16130f;--mute:#625c55;--line:#e2ded8;--eb:#0d0b0a;--felt:#a3142c;--ivory:#f6f2ec;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--felt);outline-offset:2px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 45% 55% at 88% 8%,rgba(163,20,44,.5),transparent 70%),radial-gradient(ellipse 40% 40% at 6% 70%,rgba(163,20,44,.28),transparent 70%),linear-gradient(#0d0b0a,#1a1412 70%,#0d0b0a);color:var(--ivory);isolation:isolate}
+.beam{position:absolute;inset:0 0 70px;z-index:-1;clip-path:polygon(47% 0,53% 0,76% 100%,24% 100%);background:linear-gradient(rgba(255,244,228,.06),rgba(255,240,222,.34));filter:blur(22px)}
+.pool{position:absolute;left:15%;right:15%;bottom:40px;height:140px;z-index:-1;background:radial-gradient(ellipse at 50% 70%,rgba(255,243,226,.6),transparent 65%)}
+.hero nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:20px}
+.mark{font-family:var(--serif);font-size:22px;text-decoration:none}
+.hero nav div{display:flex;gap:22px;flex-wrap:wrap}
+.hero nav div a{text-decoration:none;color:#d6cfc6;padding:10px 0}
+.hero nav div a:hover{color:#fff}
+.hero h1{font-size:clamp(48px,8.5vw,108px);line-height:.98;letter-spacing:-.01em;margin-top:clamp(40px,7vw,88px)}
+.sbar{display:flex;align-items:center;gap:10px;margin-top:clamp(28px,4vw,44px);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 6px 6px 22px;backdrop-filter:blur(6px)}
+.sbar svg{flex:none;width:20px;height:20px;stroke:#d6cfc6;fill:none;stroke-width:2}
+#q{flex:1;background:transparent;border:0;outline:0;font-size:17px;color:#fff;min-height:48px}
+#q::placeholder{color:#b9b1a7}
+.sbar:focus-within{border-color:rgba(255,255,255,.5)}
+#go{flex:none;display:flex;align-items:center;gap:22px;background:var(--ivory);color:var(--ink);border:0;border-radius:999px;padding:0 8px 0 22px;min-height:48px;font-weight:600;cursor:pointer}
+#go i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--eb);color:#fff;font-style:normal}
+@media(max-width:520px){#go{padding:0 8px}#go span{display:none}}
+.tagl{margin:clamp(24px,4vw,40px) 0 0 auto;max-width:25ch;font-size:clamp(18px,2vw,22px);line-height:1.35;color:#ece6de}
+#kb{display:block;width:100%;height:86px;margin-top:clamp(28px,5vw,56px)}
+.vig{position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(90deg,#0d0b0a 2%,rgba(13,11,10,.2) 30%,transparent 45%,transparent 55%,rgba(13,11,10,.2) 70%,#0d0b0a 98%),linear-gradient(rgba(13,11,10,.55),transparent 60%)}
+</style>
+<header class="hero">
+  <div class="beam"></div><div class="pool"></div>
+  <div class="wrap pad">
+    <nav aria-label="Main">
+      <a class="mark" href="#browse">Étude finder</a>
+      <div><a href="#browse">Browse</a><a href="#levels">Levels</a><a href="#techniques">Techniques</a></div>
+    </nav>
+    <h1>Find your<br>next etude</h1>
+    <form class="sbar" id="sf" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search composer, nickname or technique" autocomplete="off" aria-label="Search etudes">
+      <button id="go" type="submit"><span>Search</span><i aria-hidden="true">→</i></button>
+    </form>
+    <p class="tagl">Etudes matched to your level, the technique you want to build and the music you love.</p>
+  </div>
+  <svg id="kb" aria-hidden="true" preserveAspectRatio="xMidYMin slice"></svg>
+  <div class="vig"></div>
+</header>
+
+<style>
+.pillrow{display:flex;gap:10px;align-items:center;padding-block:28px 8px}
+#tech{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;flex:1;padding:2px}
+#tech::-webkit-scrollbar{display:none}
+.pill{flex:none;scroll-snap-align:start;border:1px solid #cfcac3;background:transparent;border-radius:999px;padding:0 22px;min-height:48px;font-size:15px;cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed=true]{background:#e9dfe0;border-color:#e9dfe0;color:var(--felt);font-weight:600}
+#more{flex:none;width:52px;height:48px;border-radius:999px;border:1px solid #cfcac3;background:transparent;cursor:pointer;font-size:18px}
+</style>
+<main class="pad" id="main">
+<div class="wrap">
+  <div class="pillrow">
+    <div id="tech" role="group" aria-label="Technique"></div>
+    <button id="more" type="button" aria-label="More techniques">→</button>
+  </div>
+
+  <style>
+  #browse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;padding-block:20px 64px}
+  @media(max-width:900px){#browse{grid-template-columns:minmax(0,1fr)}}
+  .side{align-self:start}
+  @media(min-width:901px){.side{position:sticky;top:16px}}
+  .side h2{font-size:clamp(38px,4.6vw,56px);font-weight:500}
+  #cnt{color:var(--mute);margin:10px 0 0}
+  .grp{margin-top:26px}
+  .grp>span,.grp>label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+  .keys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));height:72px;max-width:360px;border:1px solid #cfcac3;border-radius:0 0 6px 6px;overflow:hidden;background:#cfcac3;gap:1px}
+  .keys button{border:0;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-size:13px;color:var(--mute);cursor:pointer}
+  .keys button[aria-pressed=true]{background:var(--felt);color:#fff;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid #cfcac3;background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:26px}
+  #sort{min-height:44px;padding:0 12px;border:1px solid #cfcac3;border-radius:8px;background:#fff;font-size:16px}
+  .tog{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;min-height:44px}
+  .tog input{width:18px;height:18px;accent-color:var(--felt)}
+  #reset{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--mute);cursor:pointer;min-height:44px;padding:0}
+  .note{font-size:13px;color:var(--mute);margin-top:22px;max-width:34ch}
+  </style>
+  <div id="browse">
+    <aside class="side" aria-labelledby="rh">
+      <h2 id="rh">Etudes for every hand</h2>
+      <p id="cnt"></p>
+      <div class="grp"><span id="lvlab">Level</span>
+        <div class="keys" id="lv" role="group" aria-labelledby="lvlab"></div>
+        <div class="chips" id="lvpre" style="margin-top:10px"></div>
+      </div>
+      <div class="grp"><span>Period</span><div class="chips" id="per"></div></div>
+      <div class="grp"><span>Character</span><div class="chips" id="chr"></div></div>
+      <div class="row">
+        <label class="tog" for="sort">Sort
+          <select id="sort">
+            <option value="lvl">Easiest first</option>
+            <option value="lvd">Hardest first</option>
+            <option value="comp">Composer</option>
+            <option value="year">Year</option>
+            <option value="min">Shortest first</option>
+          </select></label>
+        <label class="tog"><input type="checkbox" id="sav"> Saved (<b id="savn">0</b>)</label>
+        <button id="reset" type="button">Clear filters</button>
+      </div>
+      <p class="note">Sample entries while the site is built. Levels and lengths are provisional estimates.</p>
+    </aside>
+
+    <style>
+    #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;align-content:start}
+    .card{position:relative;background:var(--card);border-radius:4px;padding:26px 24px 18px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .15s}
+    .card:hover{box-shadow:0 6px 24px rgba(22,19,15,.08)}
+    .big{font-family:var(--serif);font-size:32px;line-height:1;color:var(--felt);padding-right:40px}
+    .card .open{all:unset;cursor:pointer;display:block}
+    .card .open::after{content:"";position:absolute;inset:0}
+    .card .open:focus-visible::after{outline:2px solid var(--felt);outline-offset:2px}
+    .card h3{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:500;line-height:1.25}
+    .card h3 em{font-style:normal;color:var(--mute);font-weight:400}
+    .who{display:flex;gap:10px;align-items:center}
+    .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--eb);color:var(--ivory);display:grid;place-items:center;font:500 14px var(--serif);overflow:hidden}
+    .av img{width:100%;height:100%;object-fit:cover}
+    .who b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+    .who small{display:block;font-size:13px;color:var(--mute)}
+    .card p{margin:0;font-size:14px;color:#4a453f;line-height:1.55}
+    .foot{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:13px;color:var(--mute)}
+    .meter{display:flex;gap:2px}
+    .meter i{width:8px;height:14px;border:1px solid #cfcac3;border-radius:0 0 2px 2px}
+    .meter i.on{background:var(--felt);border-color:var(--felt)}
+    .heart{position:absolute;top:14px;right:12px;z-index:1;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:#8a837b;display:grid;place-items:center;border-radius:50%}
+    .heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+    .heart[aria-pressed=true]{color:#d9363e}.heart[aria-pressed=true] svg{fill:currentColor}
+    .guide{background:transparent;border:1px solid #cfcac3;justify-content:flex-end;min-height:220px}
+    .guide .big{color:var(--ink)}
+    .empty{grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--mute);border:1px dashed #cfcac3;border-radius:4px}
+    .empty button{margin-top:12px;border:0;background:var(--ink);color:#fff;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
+    </style>
+    <div id="list" aria-live="polite"></div>
+  </div>
+</div>
+</main>
+
+<style>
+#levels{background:var(--eb);color:var(--ivory);padding-block:clamp(40px,6vw,80px)}
+#levels h2,#techniques h2{font-size:clamp(34px,4.6vw,56px);max-width:16ch}
+.lede{max-width:56ch;margin:14px 0 32px;font-size:17px}
+#levels .lede{color:#cfc8bf}
+.ladder{display:grid;gap:4px}
+.rung{display:grid;grid-template-columns:2.4em minmax(0,13em) minmax(0,1fr) 3em;gap:16px;align-items:center;border-top:1px solid #2e2925;padding:10px 0}
+.rung b{font:400 30px var(--serif);color:#e8687a}
+.rung strong{font-weight:600}
+.rung p{margin:0;color:#b8b0a6;font-size:15px}
+.rung span{text-align:right;font-size:14px;color:#cfc8bf}
+@media(max-width:700px){.rung{grid-template-columns:2.2em minmax(0,1fr) 2.4em}.rung p{grid-column:2/4}}
+</style>
+<section class="pad" id="levels" aria-labelledby="lh">
+  <div class="wrap">
+    <h2 id="lh">Ten levels, from first lessons to the concert stage</h2>
+    <p class="lede">Every etude gets one level on this scale. The number on the right is how many etudes in the catalogue sit at that level.</p>
+    <div class="ladder" id="ladder"></div>
+  </div>
+</section>
+
+<style>
+#techniques{padding-block:clamp(40px,6vw,80px)}
+#techniques .lede{color:var(--mute)}
+#tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.tq{background:var(--card);border-radius:4px;padding:22px 22px 16px;display:flex;flex-direction:column;gap:8px}
+.tq h3{font-size:26px;color:var(--felt)}
+.tq p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tq button{align-self:flex-start;border:0;background:none;padding:0;min-height:44px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section class="pad" id="techniques" aria-labelledby="th">
+  <div class="wrap">
+    <h2 id="th">What each technique trains</h2>
+    <p class="lede">Etudes exist to solve one physical problem at a time. Pick the problem you want to work on and see every etude that addresses it.</p>
+    <div id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--eb);color:#cfc8bf;font-size:14px;padding-block:32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{font:400 22px var(--serif);color:var(--ivory)}
+</style>
+<footer class="pad">
+  <div class="wrap">
+    <div><b>Étude finder</b><br>A catalogue of piano etudes by level, technique and style.</div>
+    <div>Your saved etudes and filters stay in this browser.</div>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:6px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(13,11,10,.6)}
+.dh{background:radial-gradient(ellipse 60% 90% at 85% 0%,rgba(163,20,44,.55),transparent 70%),var(--eb);color:var(--ivory);padding:26px 26px 24px;position:relative;display:flex;gap:18px;align-items:center}
+.dh .av{width:72px;height:72px;font-size:26px;background:var(--ivory);color:var(--eb)}
+.dh small{color:#cfc8bf;font-size:14px}
+.dh h2{font-size:clamp(30px,4vw,40px);padding-right:40px}
+.dh em{font:italic 400 20px var(--serif);color:#f0c9cf}
+#dx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ivory);font-size:26px;cursor:pointer}
+.db{padding:22px 26px 26px;display:grid;gap:20px}
+.db p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:6px}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-weight:500}
+.db h3{font-size:22px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:14px;background:#f1ebe9;color:var(--felt);border-radius:999px;padding:4px 12px}
+.rel{display:grid;gap:6px}
+.rel button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--bg);border-radius:4px}
+.rel button:hover{background:#e9e5e0}
+.rel button:focus-visible{outline:2px solid var(--felt)}
+.rel small{color:var(--mute);white-space:nowrap}
+.da{display:flex;gap:10px;flex-wrap:wrap}
+.da button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.da button.sec{background:transparent;color:var(--ink)}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div id="dc"></div></dialog>
+
+<script>
+{
+const LV=[
+ ['Beginner','First year of lessons: five-finger positions, simple rhythms, hands mostly separate.'],
+ ['Elementary','Hands together, basic legato and staccato, a few accidentals.'],
+ ['Late elementary','Short pieces with shifting positions, first scale fragments and dynamics.'],
+ ['Early intermediate','Faster passagework, simple chords, pedal starting to matter.'],
+ ['Intermediate','Full scales and arpeggios at moderate speed, voicing between hands.'],
+ ['Late intermediate','Sustained velocity, wider stretches, more demanding pedalling.'],
+ ['Early advanced','Concert etudes taken slowly; real endurance and tone control.'],
+ ['Advanced','Standard conservatory repertoire at tempo.'],
+ ['Virtuoso','Major concert etudes demanding speed, power and stamina together.'],
+ ['Concert virtuoso','The hardest works in the repertoire.']];
+const TQ={
+ 'Scales & runs':'Even, fast passagework built from scale patterns, usually in the right hand.',
+ 'Arpeggios':'Broken chords spread across the keyboard, training thumb passing and extensions.',
+ 'Double notes':'Thirds, sixths and other intervals played legato in one hand.',
+ 'Octaves':'Repeated or travelling octaves for wrist freedom and power without tension.',
+ 'Chords':'Full chords voiced and placed accurately, often at speed.',
+ 'Leaps':'Jumps across the keyboard landed cleanly and in time.',
+ 'Repeated notes':'Fast repetitions of one key with changing fingers.',
+ 'Left hand':'Etudes that give the main technical work to the left hand.',
+ 'Voicing':'Bringing out a melody over accompaniment in the same hand.',
+ 'Polyrhythm':'Different rhythmic layers at once, such as three against four.',
+ 'Hand crossing':'One hand travelling over the other to share melody or figuration.',
+ 'Articulation':'Clear contrast of staccato, legato and accents.',
+ 'Trills':'Fast, even alternation of two notes, sustained over long stretches.',
+ 'Finger independence':'Each finger moving cleanly on its own, often with others held.'};
+const PER=['Classical','Romantic','Late Romantic','Impressionist','Modern','Contemporary','Jazz'];
+const CHR=['Lyrical','Brilliant','Dramatic','Playful','Atmospheric','Rhythmic'];
+// Composer portraits: add an image path per composer here (e.g. 'img/chopin.jpg'); monograms show until then.
+const PORTRAIT={};
+// Etude data is loaded from etudes.csv (same folder). Multi-value columns use "; " between values.
+const parseCSV=t=>{const R=[];let r=[],f="",i=0,q=false;t=t.replace(/^\uFEFF/,"");
+ for(;i<t.length;i++){const c=t[i];if(q){if(c==="\"")t[i+1]==="\""?(f+=c,i++):q=false;else f+=c}
+  else if(c==="\"")q=true;else if(c===",")r.push(f),f="";else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";if(r.some(x=>x!==""))R.push(r);r=[]}else f+=c}
+ r.push(f);if(r.some(x=>x!==""))R.push(r);const h=R.shift().map(x=>x.trim());return R.map(v=>Object.fromEntries(h.map((k,j)=>[k,(v[j]??"").trim()])))};
+const list=s=>s?s.split(";").map(x=>x.trim()).filter(Boolean):[];
+const toE=o=>({id:o.id,c:o.composer,w:o.work,n:o.nickname,k:o.key,y:+o.year||null,p:o.period,l:Math.min(10,Math.max(1,+o.level||1)),t:list(o.techniques),ch:list(o.character),m:+o.minutes||null,d:o.description});
+document.querySelector("#list").innerHTML="<div class=\"empty\">Loading etudes…</div>";
+fetch("etudes.csv").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>start(parseCSV(t).map(toE).filter(e=>e.id&&e.c)))
+ .catch(()=>{document.querySelector("#list").innerHTML="<div class=\"empty\">Couldn’t load etudes.csv. Keep it in the same folder as this page and open the site through a web server (such as GitHub Pages), not straight from disk.</div>"});
+function start(E){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(E.map(e=>[e.id,e]));
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const blank=()=>({q:'',lv:[],tech:[],per:[],chr:[],sort:'lvl',sav:false});
+const S=Object.assign(blank(),ld('etude-filters')||{});
+if(S.tech.length>1)S.tech=S.tech.slice(0,1);
+let saved=new Set(ld('etude-saved')||[]);
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';
+const sur=c=>c.split(' ').pop();
+const ini=c=>{const p=c.split(' ');return (p[0][0]+p[p.length-1][0]).toUpperCase()};
+const av=c=>`<span class="av" aria-hidden="true">${PORTRAIT[c]?`<img src="${esc(PORTRAIT[c])}" alt="">`:esc(ini(c))}</span>`;
+
+// keyboard drawing in hero
+{const kb=$('#kb'),W=26,n=60;let s='';for(let i=0;i<n;i++)s+=`<rect x="${i*W}" y="-4" width="${W-1.5}" height="90" rx="3" fill="#f4efe7"/>`;
+ for(let i=0;i<n-1;i++){if([0,1,3,4,5].includes(i%7))s+=`<rect x="${i*W+W*.64}" y="-4" width="${W*.68}" height="56" rx="2" fill="#0d0b0a"/>`}
+ kb.setAttribute('viewBox',`0 0 ${n*W} 86`);kb.innerHTML=s}
+
+const tgl=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
+const chips=(el,list,key)=>{el.innerHTML=list.map(v=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=tgl(S[key],b.dataset.v);update()}};
+$('#tech').innerHTML=['All techniques',...Object.keys(TQ)].map((v,i)=>`<button type="button" class="pill" data-v="${i?esc(v):''}" aria-pressed="false">${esc(v)}</button>`).join('');
+$('#tech').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.tech=v&&!S.tech.includes(v)?[v]:[];update()};
+$('#more').onclick=()=>{const t=$('#tech');t.scrollBy({left:t.scrollLeft+t.clientWidth>=t.scrollWidth-4?-t.scrollWidth:t.clientWidth*.7,behavior:'smooth'})};
+$('#lv').innerHTML=LV.map((x,i)=>`<button type="button" data-v="${i+1}" aria-pressed="false" title="${esc(x[0])}" aria-label="Level ${i+1}, ${esc(x[0])}">${i+1}</button>`).join('');
+$('#lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lv=tgl(S.lv,+b.dataset.v);update()};
+const PRE=[['Beginner',1,3],['Intermediate',4,6],['Advanced',7,8],['Virtuoso',9,10]];
+$('#lvpre').innerHTML=PRE.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${p[0]} ${p[1]}–${p[2]}</button>`).join('');
+$('#lvpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[,a,z]=PRE[b.dataset.i];const r=[];for(let i=a;i<=z;i++)r.push(i);
+ S.lv=r.every(x=>S.lv.includes(x))&&S.lv.length===r.length?[]:r;update()};
+chips($('#per'),PER,'per');chips($('#chr'),CHR,'chr');
+
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const match=e=>{
+ if(S.sav&&!saved.has(e.id))return false;
+ if(S.lv.length&&!S.lv.includes(e.l))return false;
+ if(S.tech.length&&!S.tech.every(t=>e.t.includes(t)))return false;
+ if(S.per.length&&!S.per.includes(e.p))return false;
+ if(S.chr.length&&!S.chr.some(c=>e.ch.includes(c)))return false;
+ if(S.q){const h=fold([e.c,e.w,e.n,e.k,e.p,...e.t,...e.ch].join(' '));if(!fold(S.q).split(/\s+/).every(w=>h.includes(w)))return false}
+ return true};
+const SORT={lvl:(a,b)=>a.l-b.l||a.c.localeCompare(b.c),lvd:(a,b)=>b.l-a.l||a.c.localeCompare(b.c),
+ comp:(a,b)=>sur(a.c).localeCompare(sur(b.c))||a.w.localeCompare(b.w,undefined,{numeric:true}),
+ year:(a,b)=>(a.y||9999)-(b.y||9999),min:(a,b)=>(a.m||99)-(b.m||99)||a.l-b.l};
+const meter=l=>`<span class="meter" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span>`;
+const card=e=>`<article class="card">
+ <button class="heart" type="button" data-s="${esc(e.id)}" aria-pressed="${saved.has(e.id)}" aria-label="Save ${esc(e.c)} ${esc(e.w)}">${HEART}</button>
+ <div class="big">${esc(S.tech[0]&&e.t.includes(S.tech[0])?S.tech[0]:e.t[0])}</div>
+ <button class="open" type="button" data-o="${esc(e.id)}"><h3>${e.n?`${esc(e.n)} <em>${esc(e.w)}</em>`:esc(e.w)}</h3></button>
+ <div class="who">${av(e.c)}<div><b>${esc(e.c)}</b><small>${[e.k,e.y].filter(Boolean).map(esc).join(' · ')||esc(e.p)}</small></div></div>
+ <p>${esc(e.d)}</p>
+ <div class="foot"><span>Level ${e.l} · ${esc(LV[e.l-1][0])}</span>${meter(e.l)}</div></article>`;
+const guide=`<a class="card guide" href="#levels" style="text-decoration:none"><div class="big">Not sure of your level?</div><p>See what each of the ten levels asks of your hands.</p></a>`;
+
+function update(){
+ sv('etude-filters',S);
+ document.querySelectorAll('#tech button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v?S.tech.includes(b.dataset.v):!S.tech.length));
+ document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-pressed',S.lv.includes(+b.dataset.v)));
+ document.querySelectorAll('#lvpre button').forEach(b=>{const[,a,z]=PRE[b.dataset.i];b.setAttribute('aria-pressed',S.lv.length===z-a+1&&S.lv.every(x=>x>=a&&x<=z))});
+ [['#per','per'],['#chr','chr']].forEach(([s,k])=>document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',S[k].includes(b.dataset.v))));
+ $('#q').value!==S.q&&($('#q').value=S.q);$('#sav').checked=S.sav;$('#sort').value=S.sort;$('#savn').textContent=saved.size;
+ const r=E.filter(match).sort(SORT[S.sort]||SORT.lvl);
+ $('#cnt').textContent=r.length===E.length?`Showing all ${E.length} etudes`:`Showing ${r.length} of ${E.length} etudes`;
+ $('#list').innerHTML=r.length?r.map(card).join('')+guide:`<div class="empty">No etudes match all of these filters.<br><button type="button" id="clr">Clear filters</button></div>`;
+}
+$('#q').oninput=e=>{S.q=e.target.value.trim();update()};
+$('#sf').onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();update();$('#main').scrollIntoView({behavior:'smooth'})};
+$('#sav').onchange=e=>{S.sav=e.target.checked;update()};
+$('#sort').onchange=e=>{S.sort=e.target.value;update()};
+const clear=()=>{Object.assign(S,blank());update()};
+$('#reset').onclick=clear;
+const toggleSave=id=>{saved.has(id)?saved.delete(id):saved.add(id);sv('etude-saved',[...saved])};
+$('#list').onclick=e=>{
+ if(e.target.closest('#clr'))return clear();
+ const s=e.target.closest('[data-s]');if(s){toggleSave(s.dataset.s);update();return}
+ const o=e.target.closest('[data-o]');if(o)openE(o.dataset.o)};
+
+// detail dialog
+const dlg=$('#dlg');
+const shared=(a,b)=>a.t.filter(t=>b.t.includes(t)).length;
+const relRow=e=>`<button type="button" data-o="${esc(e.id)}"><span>${esc(sur(e.c))} ${esc(e.w)}${e.n?` · <i>${esc(e.n)}</i>`:''}</span><small>Level ${e.l}</small></button>`;
+function openE(id){
+ const e=byId[id];if(!e)return;
+ const sim=E.filter(x=>x.id!==e.id&&Math.abs(x.l-e.l)<=1&&shared(x,e)).sort((a,b)=>shared(b,e)*2-Math.abs(b.l-e.l)-(shared(a,e)*2-Math.abs(a.l-e.l))).slice(0,3);
+ const up=E.filter(x=>x.l>e.l&&x.l<=e.l+2&&shared(x,e)).sort((a,b)=>a.l-b.l||shared(b,e)-shared(a,e)).slice(0,3);
+ const F=[['Level',`${e.l} · ${LV[e.l-1][0]}`],['Key',e.k],['Year',e.y],['Period',e.p],['Length',e.m&&`about ${e.m} min`],['Character',e.ch.join(', ')]].filter(f=>f[1]);
+ $('#dc').innerHTML=`<div class="dh">${av(e.c)}<div><small>${esc(e.c)}</small><h2 id="dt">${esc(e.w)}</h2>${e.n?`<em>${esc(e.n)}</em>`:''}</div><button id="dx" type="button" aria-label="Close">×</button></div>
+ <div class="db"><p>${esc(e.d)}</p>
+ <dl class="facts">${F.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+ <div><h3>Techniques it trains</h3><div class="tags">${e.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+ ${sim.length?`<div><h3>Similar at this level</h3><div class="rel">${sim.map(relRow).join('')}</div></div>`:''}
+ ${up.length?`<div><h3>Next steps up</h3><div class="rel">${up.map(relRow).join('')}</div></div>`:''}
+ <div class="da"><button type="button" id="dsave">${saved.has(e.id)?'Remove from saved':'Save this etude'}</button><button type="button" class="sec" id="dclose">Close</button></div></div>`;
+ $('#dsave').onclick=()=>{toggleSave(e.id);update();openE(e.id)};
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+dlg.onclick=e=>{if(e.target===dlg||e.target.closest('#dx,#dclose'))return dlg.close();const o=e.target.closest('[data-o]');if(o)openE(o.dataset.o)};
+
+// levels ladder
+$('#ladder').innerHTML=LV.map((x,i)=>`<div class="rung"><b>${i+1}</b><strong>${esc(x[0])}</strong><p>${esc(x[1])}</p><span>${E.filter(e=>e.l===i+1).length}</span></div>`).join('');
+
+// techniques glossary
+$('#tgrid').innerHTML=Object.entries(TQ).map(([t,d])=>{const n=E.filter(e=>e.t.includes(t)).length;
+ return `<div class="tq"><h3>${esc(t)}</h3><p>${esc(d)}</p><button type="button" data-t="${esc(t)}">See ${n} etude${n===1?'':'s'}</button></div>`}).join('');
+$('#tgrid').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;Object.assign(S,blank(),{sort:S.sort,tech:[b.dataset.t]});update();
+ $('#tech [data-v="'+CSS.escape(b.dataset.t)+'"]')?.scrollIntoView({inline:'center',block:'nearest'});$('#main').scrollIntoView()};
+
+update();
+}
+}
+</script>
+</body>
+</html>
